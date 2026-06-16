@@ -1,0 +1,30 @@
+# 依赖
+node_modules/
+
+# 数据库文件
+campus-trade/backend/data/
+
+# 上传的图片
+campus-trade/backend/uploads/
+
+# 临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# 环境变量
+.env
+.env.local
+
+# 打包产物
+dist/
+build/
+
+# npm
+package-lock.json
+npm-debug.log*

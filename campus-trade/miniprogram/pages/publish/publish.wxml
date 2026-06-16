@@ -1,0 +1,91 @@
+<!-- 发布商品页 -->
+<view class="page-wrapper">
+  <!-- 表单区域 -->
+  <view class="form-card">
+    <!-- 图片上传 -->
+    <view class="form-section">
+      <view class="form-section-title">商品图片（最多9张）</view>
+      <view class="image-upload-grid">
+        <view class="image-upload-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" class="uploaded-image" />
+          <view class="image-delete" bindtap="removeImage" data-index="{{index}}">✕</view>
+        </view>
+        <view class="image-upload-btn" wx:if="{{images.length < 9}}" bindtap="chooseImage">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">{{images.length}}/9</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标题 -->
+    <view class="form-section">
+      <view class="form-section-title">商品标题 <text class="required">*</text></view>
+      <input class="form-input" placeholder="请输入商品标题（2-50字）" value="{{title}}" bindinput="onTitleInput" maxlength="50" />
+    </view>
+
+    <!-- 描述 -->
+    <view class="form-section">
+      <view class="form-section-title">商品描述</view>
+      <textarea class="form-textarea" placeholder="描述一下你的商品吧，比如使用情况、购买时间等..." value="{{description}}" bindinput="onDescInput" maxlength="500" auto-height />
+      <text class="char-count">{{description.length}}/500</text>
+    </view>
+
+    <!-- 价格 -->
+    <view class="form-section form-row">
+      <view class="form-section-title">售价 <text class="required">*</text></view>
+      <view class="price-input-wrap">
+        <text class="price-yuan">¥</text>
+        <input class="form-input price-input" type="digit" placeholder="0.00" value="{{price}}" bindinput="onPriceInput" />
+      </view>
+    </view>
+
+    <view class="form-section form-row">
+      <view class="form-section-title">原价</view>
+      <view class="price-input-wrap">
+        <text class="price-yuan">¥</text>
+        <input class="form-input price-input" type="digit" placeholder="选填" value="{{originalPrice}}" bindinput="onOrigPriceInput" />
+      </view>
+    </view>
+
+    <!-- 分类 -->
+    <view class="form-section form-row">
+      <view class="form-section-title">分类 <text class="required">*</text></view>
+      <picker mode="selector" range="{{categoryNames}}" bindchange="onCategoryChange">
+        <view class="picker-value {{categoryId ? '' : 'placeholder'}}">
+          {{categoryId ? selectedCategoryName : '请选择分类'}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 成色 -->
+    <view class="form-section form-row">
+      <view class="form-section-title">成色</view>
+      <picker mode="selector" range="{{conditionOptions}}" bindchange="onConditionChange">
+        <view class="picker-value">
+          {{conditionOptions[conditionIndex]}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 交易地点 -->
+    <view class="form-section">
+      <view class="form-section-title">交易地点</view>
+      <input class="form-input" placeholder="如：图书馆门口、教学楼A座" value="{{location}}" bindinput="onLocationInput" maxlength="50" />
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-section">
+      <view class="form-section-title">联系方式</view>
+      <input class="form-input" placeholder="微信号/手机号/QQ号（选填）" value="{{contactInfo}}" bindinput="onContactInput" maxlength="50" />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-area">
+    <button class="btn-primary submit-btn" bindtap="submitPublish" disabled="{{submitting}}">
+      {{submitting ? '发布中...' : (isEdit ? '保存修改' : '立即发布')}}
+    </button>
+  </view>
+</view>

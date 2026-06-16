@@ -1,0 +1,61 @@
+<!-- 商品卡片组件 - 用于列表展示 -->
+<view class="item-card" bindtap="onTap" wx:if="{{item}}">
+  <!-- 商品图片 -->
+  <view class="item-image-wrap">
+    <image
+      class="item-image"
+      src="{{item.images && item.images.length > 0 ? item.images[0] : '/images/placeholder.png'}}"
+      mode="aspectFill"
+      lazy-load="{{true}}"
+    />
+    <!-- 状态标签 -->
+    <view class="item-status-badge status-{{item.status}}" wx:if="{{item.status !== 1}}">
+      {{item.status === 2 ? '已售' : '已下架'}}
+    </view>
+    <!-- 收藏按钮 -->
+    <view
+      class="fav-btn {{item.isFavorited ? 'favorited' : ''}}"
+      wx:if="{{showFav}}"
+      catchtap="onFavToggle"
+    >
+      {{item.isFavorited ? '❤️' : '🤍'}}
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="item-info">
+    <!-- 标题 -->
+    <view class="item-title ellipsis-2">{{item.title}}</view>
+
+    <!-- 描述 -->
+    <view class="item-desc ellipsis" wx:if="{{item.description}}">
+      {{item.description}}
+    </view>
+
+    <!-- 底部 -->
+    <view class="item-footer">
+      <!-- 价格 -->
+      <view class="item-price-wrap">
+        <text class="item-price">¥{{item.price}}</text>
+        <text class="item-price-original" wx:if="{{item.originalPrice && item.originalPrice > item.price}}">
+          ¥{{item.originalPrice}}
+        </text>
+      </view>
+
+      <!-- 标签 -->
+      <view class="item-tags">
+        <text class="item-tag" wx:if="{{item.categoryName}}">{{item.categoryName}}</text>
+        <text class="item-tag tag-condition">{{conditionText}}</text>
+      </view>
+    </view>
+
+    <!-- 发布者/时间 -->
+    <view class="item-meta" wx:if="{{showMeta}}">
+      <view class="item-user">
+        <image class="user-avatar-sm" src="{{item.user.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <text>{{item.user.nickname || '匿名用户'}}</text>
+      </view>
+      <text class="item-time">{{timeAgo}}</text>
+    </view>
+  </view>
+</view>
